@@ -1,9 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { EducacionService } from '../services/educacion';
+import { Educacion } from '../models/educacion.model';
 
 @Component({
   selector: 'app-educacion',
-  imports: [],
   templateUrl: './educacion.html',
-  styleUrl: './educacion.css',
+  styleUrls: ['./educacion.css'],
 })
-export class Educacion {}
+export class EducacionComponent implements OnInit {
+  constructor(private educacionService: EducacionService) {}
+
+  formacion: Educacion[] = []
+
+  ngOnInit(): void {
+
+    this.educacionService.getEducacion().subscribe(data =>{
+    this.formacion = data;
+
+    });
+
+  }
+}

@@ -11,7 +11,7 @@ export class EducacionService{
     
     constructor(private http:HttpClient){}
 
-    getEducacion ():Observable<Educacion[]>{
+    getEducacion():Observable<Educacion[]>{
         return this.http.get<Educacion[]>(this.apiUrl)
 
     }

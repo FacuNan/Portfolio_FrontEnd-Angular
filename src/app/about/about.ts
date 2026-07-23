@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { About } from '../models/about.model';
+import { AboutService } from '../services/about';
 
 @Component({
   selector: 'app-about',
@@ -6,4 +8,15 @@ import { Component } from '@angular/core';
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
-export class About {}
+export class AboutComponent implements OnInit{
+  constructor(private aboutService: AboutService){}
+  about: About[] = []
+
+  ngOnInit(): void {
+    this.aboutService.getAboutService().subscribe(data =>{
+      this.about = data;
+    })
+
+  }
+
+}
