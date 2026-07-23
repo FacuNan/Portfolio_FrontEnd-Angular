@@ -10,11 +10,11 @@ import { AboutService } from '../services/about';
 })
 export class AboutComponent implements OnInit{
   constructor(private aboutService: AboutService){}
-  about: About[] = []
+  abouts: About[] = []
 
   ngOnInit(): void {
     this.aboutService.getAboutService().subscribe(data =>{
-      this.about = data;
+      this.abouts = data;
     })
 
   }

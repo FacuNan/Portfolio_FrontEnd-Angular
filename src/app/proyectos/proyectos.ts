@@ -9,7 +9,7 @@ import { Proyecto } from '../models/proyectos.model';
   templateUrl: './proyectos.html',
   styleUrl: './proyectos.css',
 })
-export class Proyectos implements OnInit{
+export class ProyectosComponent implements OnInit{
 
   constructor (private proyectoService: ProyectosService){}
 

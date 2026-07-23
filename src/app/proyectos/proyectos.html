@@ -1,74 +1,62 @@
-
 <section id="projects" class="projects-section">
+
   <div class="projects-container">
 
-```
-<div class="section-header">
-  <span class="section-number">04.</span>
-  <h2>Proyectos</h2>
-</div>
-
-<div class="projects-grid">
-
-  <article class="project-card">
-
-    <div class="project-header">
-      <span class="project-type">Backend</span>
-
-      <div class="project-links">
-        <a href="#" aria-label="Ver repositorio del proyecto">
-          GitHub
-        </a>
-      </div>
+    <div class="section-header">
+      <span class="section-number">04.</span>
+      <h2>Proyectos</h2>
     </div>
 
-    <h3>Portfolio API</h3>
+    <div class="projects-grid">
 
-    <p class="project-description">
-      API REST desarrollada para gestionar la información de un portfolio
-      profesional, incluyendo proyectos, experiencia, educación y
-      autenticación de usuarios.
-    </p>
+      @for (proyecto of proyectos; track proyecto.id) {
 
-    <div class="project-technologies">
-      <span>Python</span>
-      <span>Django</span>
-      <span>DRF</span>
-      <span>PostgreSQL</span>
+        <article class="project-card">
+
+          <div class="project-header">
+
+            <span class="project-type">
+              Backend
+            </span>
+
+            <div class="project-links">
+
+              <a
+                [href]="proyecto.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver repositorio del proyecto"
+              >
+                GitHub
+              </a>
+
+            </div>
+
+          </div>
+
+          <h3>
+            {{ proyecto.nombre }}
+          </h3>
+
+          <p class="project-description">
+            {{ proyecto.descripcion }}
+          </p>
+
+          <div class="project-technologies">
+
+            <span>Python</span>
+            <span>Django</span>
+            <span>DRF</span>
+            <span>PostgreSQL</span>
+
+          </div>
+
+        </article>
+
+      }
+
     </div>
-
-  </article>
-
-  <article class="project-card">
-
-    <div class="project-header">
-      <span class="project-type">Full Stack</span>
-
-      <div class="project-links">
-        <a href="#" aria-label="Ver repositorio del proyecto">
-          GitHub
-        </a>
-      </div>
-    </div>
-
-    <h3>Portfolio Personal</h3>
-
-    <p class="project-description">
-      Portfolio personal desarrollado con Angular y Django, enfocado en
-      mostrar experiencia, formación y proyectos de desarrollo.
-    </p>
-
-    <div class="project-technologies">
-      <span>Angular</span>
-      <span>TypeScript</span>
-      <span>Django</span>
-      <span>REST API</span>
-    </div>
-
-  </article>
-
-</div>
-```
 
   </div>
+
 </section>
