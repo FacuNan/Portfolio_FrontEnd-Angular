@@ -10,12 +10,12 @@ import { Educacion } from '../models/educacion.model';
 export class EducacionComponent implements OnInit {
   constructor(private educacionService: EducacionService) {}
 
-  formacion: Educacion[] = []
+  educaciones: Educacion[] = []
 
   ngOnInit(): void {
 
     this.educacionService.getEducacion().subscribe(data =>{
-    this.formacion = data;
+    this.educaciones = data;
 
     });
 

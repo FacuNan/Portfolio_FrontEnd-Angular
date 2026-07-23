@@ -8,22 +8,21 @@
 </div>
 
 <div class="education-grid">
-
+@for(educacion of educaciones; track educacion.id) {
   <article class="education-card">
     <div class="education-card-header">
       <span class="education-year">2024 — Presente</span>
       <span class="education-status">En curso</span>
     </div>
 
-    <h3>Desarrollo de Software</h3>
+    <h3>{{ educacion.titulo }}</h3>
 
     <p class="education-institution">
-      Formación en programación y desarrollo de aplicaciones.
+      {{ educacion.institucion }}
     </p>
 
     <p class="education-description">
-      Formación orientada al desarrollo de software, programación,
-      bases de datos y construcción de aplicaciones web.
+      {{ educacion.descripcion }}
     </p>
 
     <div class="education-technologies">
@@ -32,7 +31,7 @@
       <span>Desarrollo web</span>
     </div>
   </article>
-
+}
 </div>
 ```
 

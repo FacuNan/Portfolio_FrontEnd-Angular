@@ -8,23 +8,21 @@
 </div>
 
 <div class="experience-content">
-
+@for(experiencia of experiencias; track experiencia.id){
   <div class="experience-item">
     <div class="experience-date">
-      2024 — Presente
+      {{ experiencia.fecha_inicio}} - {{ experiencia.fecha_finalizacion }}
     </div>
 
     <div class="experience-details">
-      <h3>Desarrollador Backend</h3>
+      <h3>{{ experiencia.puesto }}</h3>
 
       <p class="experience-company">
-        Desarrollo de aplicaciones web
+        {{ experiencia.empresa }}
       </p>
 
       <p class="experience-description">
-        Desarrollo de APIs REST y sistemas web utilizando tecnologías
-        modernas, aplicando buenas prácticas y principios de arquitectura
-        de software.
+        {{ experiencia.descripcion }}
       </p>
 
       <div class="experience-technologies">
@@ -35,8 +33,9 @@
       </div>
     </div>
   </div>
-
+}
 </div>
+
 ```
 
   </div>
