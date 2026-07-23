@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+/* Reset básico */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #020617;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
