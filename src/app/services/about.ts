@@ -8,7 +8,7 @@ import {Observable} from 'rxjs';
 
 @Injectable({providedIn: 'root'})
 export class AboutService{
-    private apiUrl = 'http://localhost:8000/api/sobre_mi';
+    private apiUrl = 'http://localhost:8000/api/sobre_mi/';
 
     constructor(private http:HttpClient){}
 

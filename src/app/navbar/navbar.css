@@ -52,6 +52,11 @@
   color: #38bdf8;
 }
 
+.admin-link {
+  cursor: pointer;
+  text-decoration: none;
+}
+
 /* Mobile menu button */
 
 .menu-button {

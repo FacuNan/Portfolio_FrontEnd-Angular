@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 @Injectable({providedIn: 'root'})
 export class EducacionService{
 
-    private apiUrl = 'http://localhost:8000/api/educacion'
+    private apiUrl = 'http://localhost:8000/api/educacion/'
     
     constructor(private http:HttpClient){}
 
