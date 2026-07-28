@@ -75,7 +75,7 @@
 
                         <td class="acciones">
 
-                            <button class="btn-edit">
+                            <button class="btn-edit" (click)="actualizarEducacion(educacion)">
 
                                 ✏️ Editar
 
@@ -103,8 +103,7 @@
         @if (modal) {
 
             <app-crear-educacion
-                (cerrar)="cerrarModal()">
-
+                (cerrar)="cerrarModal()", [educacion] ="educacionSeleccionada">
             </app-crear-educacion>
 
         }

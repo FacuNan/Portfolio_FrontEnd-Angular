@@ -15,6 +15,8 @@ export class EducacionDashboard implements OnInit {
 
   modal = false;
 
+  educacionSeleccionada: Educacion|null = null;
+
   constructor(
     private educacionService: EducacionService,
     private cdr: ChangeDetectorRef
@@ -80,6 +82,12 @@ export class EducacionDashboard implements OnInit {
       }
 
     });
+
+  }
+
+  actualizarEducacion(educacion:Educacion):void{
+    this.educacionSeleccionada = educacion;
+    this.modal = true;
 
   }
 

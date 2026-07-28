@@ -2,7 +2,7 @@ export interface Proyecto {
   id: number;
   nombre: string;
   descripcion: string;
-  git_hub: string;
+  github_url: string;
   demo_url: string;
   fecha_inicio: string;
   fecha_finalizacion: string | null;
