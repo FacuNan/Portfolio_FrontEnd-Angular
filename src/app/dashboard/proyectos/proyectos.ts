@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ProyectosService } from '../../services/proyectos';
 import { Proyecto } from '../../models/proyectos.model';
-import { CrearProyectos } from "../../formularios/proyectos/crear-proyectos/crear-proyectos";
+import { CrearProyectos } from '../../formularios/proyectos/crear-proyectos/crear-proyectos';
 
 @Component({
   selector: 'app-proyectos',
@@ -55,6 +55,9 @@ export class Proyectos implements OnInit {
       }
     })
   }
+
+
+  
 
   abrirModal(): void {
     this.modal = true;
