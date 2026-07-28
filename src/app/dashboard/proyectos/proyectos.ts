@@ -14,6 +14,8 @@ export class Proyectos implements OnInit {
   proyectos: Proyecto[] = [];
   modal = false;
 
+  proyectoSeleccionado: Proyecto|null = null;
+
   constructor(
     private proyectosService: ProyectosService,
     private cdr: ChangeDetectorRef
@@ -57,7 +59,11 @@ export class Proyectos implements OnInit {
   }
 
 
-  editarProyectos(){
+  editarProyectos(proyecto: Proyecto):void{
+
+    this.proyectoSeleccionado = proyecto;
+    this.modal = true;
+
     
   }
 

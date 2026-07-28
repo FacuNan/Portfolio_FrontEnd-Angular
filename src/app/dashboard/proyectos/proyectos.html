@@ -48,7 +48,7 @@
 
                     <td class="acciones">
 
-                        <button class="btn-edit">
+                        <button class="btn-edit" (click)="editarProyectos(proyecto)">
                             ✏️ Editar
                         </button>
 
@@ -67,7 +67,7 @@
         </table>
 
         @if(modal){
-            <app-crear-proyectos (cerrar)="cerrarModal()"></app-crear-proyectos>
+            <app-crear-proyectos [proyecto] ="proyectoSeleccionado"(cerrar)="cerrarModal()" ></app-crear-proyectos>
     
 
         }

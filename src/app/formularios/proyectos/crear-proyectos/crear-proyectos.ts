@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, SimpleChanges } from '@angular/core';
 import { ProyectosService } from '../../../services/proyectos';
-import { Output, EventEmitter } from '@angular/core';
+import { Output, EventEmitter, Input, OnChanges } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-
+import { Proyecto } from '../../../models/proyectos.model';
 @Component({
   selector: 'app-crear-proyectos',
   imports: [ReactiveFormsModule],
   templateUrl: './crear-proyectos.html',
   styleUrl: './crear-proyectos.css',
 })
-export class CrearProyectos {
-
+export class CrearProyectos implements OnChanges {
+  @Input() proyecto: Proyecto | null = null;
   @Output() cerrar = new EventEmitter<void>();
 
   formulario : FormGroup = new FormGroup({});
@@ -42,6 +42,15 @@ export class CrearProyectos {
           console.error('Error al crear proyecto', error)
         }
       });
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+      if(this.proyecto){
+        this.formulario.patchValue({
+          nombre: this.proyecto.nombre,
+          
+        })
+      }
     }
 
 
