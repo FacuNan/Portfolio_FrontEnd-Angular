@@ -1,1 +1,95 @@
-<p>experiencia works!</p>
+
+<div class="admin-container">
+
+    <div class="header">
+
+        <div>
+            <h2>💼 Experiencia</h2>
+            <p>Gestiona tu experiencia laboral</p>
+        </div>
+
+        <button class="btn-add" (click)="abrirModal()">
+            + Nueva Experiencia
+        </button>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Empresa</th>
+                    <th>Puesto</th>
+                    <th>Descripción</th>
+                    <th>Fecha inicio</th>
+                    <th>Fecha finalización</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                @for (experiencia of experiencias; track experiencia.id) {
+
+                    <tr>
+
+                        <td>
+                            {{ experiencia.empresa }}
+                        </td>
+
+                        <td>
+                            {{ experiencia.puesto }}
+                        </td>
+
+                        <td>
+                            {{ experiencia.descripcion }}
+                        </td>
+
+                        <td>
+                            {{ experiencia.fecha_inicio }}
+                        </td>
+
+                        <td>
+                            {{ experiencia.fecha_finalizacion || 'Actualidad' }}
+                        </td>
+
+                        <td class="acciones">
+
+                            <button class="btn-edit">
+                                ✏️ Editar
+                            </button>
+
+                            <button
+                                class="btn-delete"
+                                (click)="eliminarExperiencia(experiencia.id)"
+                            >
+                                🗑️ Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+
+        @if(modal) {
+
+            <app-crear-experiencia
+                (cerrar)="cerrarModal()">
+            </app-crear-experiencia>
+
+        }
+
+    </div>
+
+</div>
+

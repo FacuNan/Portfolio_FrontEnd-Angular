@@ -29,6 +29,6 @@ export class EducacionService{
     }
 
     deleteEducacion(id: number): Observable<Educacion>{
-        return this.http.delete<Educacion>(`${this.apiUrl}${id}`)
+        return this.http.delete<Educacion>(`${this.apiUrl}${id}/`)
     }
 }

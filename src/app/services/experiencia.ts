@@ -35,7 +35,7 @@ export class ExperienciaService implements OnInit {
     }
 
     deleteExperiencia(id:number): Observable<Experiencia>{
-        return this.http.delete<Experiencia>(`${this.apiUrl}${id}`)
+        return this.http.delete<Experiencia>(`${this.apiUrl}${id}/`)
     }
 
     

@@ -10,9 +10,10 @@ import { CrearExperiencia } from '../../formularios/experiencia/crear-experienci
   templateUrl: './experiencia.html',
   styleUrl: './experiencia.css',
 })
-export class ExperienciaComponent implements OnInit {
+export class ExperienciaDashboard implements OnInit {
 
   experiencias: Experiencia[] = [];
+  modal = false;
   constructor(private experieciaService: ExperienciaService, private cdr: ChangeDetectorRef){}
 
   ngOnInit(): void {
@@ -24,6 +25,7 @@ export class ExperienciaComponent implements OnInit {
     this.experieciaService.getExperiencia().subscribe({
       next: (data)=>{
         this.experiencias = data
+        this.cdr.detectChanges();
       },
       error:(error)=>{
         console.error('Se produjo un error al cargar las experiencias', error);
@@ -33,13 +35,13 @@ export class ExperienciaComponent implements OnInit {
 
 
   eliminarExperiencia(id: number): void{
-    if(!confirm){
+    if(!confirm('¿Segur que queres eliminar la experiencia?')){
       return;
     }
 
     this.experieciaService.deleteExperiencia(id).subscribe({
       next: ()=>{
-        console.log('Experiencia Eliminada')
+        console.log('Experiencia Eliminada');
         this.cargarExperiencias();
 
       },
@@ -47,6 +49,16 @@ export class ExperienciaComponent implements OnInit {
         console.error('Se produjo un error al eliminar la experiencia', error);
       }
     })
+  }
+
+  abrirModal(): void{
+    this.modal = true;
+
+  }
+
+  cerrarModal():void{
+    this.modal = false;
+    this.cargarExperiencias();
   }
 
 }

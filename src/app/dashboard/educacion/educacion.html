@@ -1,1 +1,116 @@
-<p>educacion works!</p>
+
+<div class="admin-container">
+
+    <div class="header">
+
+        <div>
+            <h2>🎓 Educación</h2>
+            <p>Gestiona tu formación académica</p>
+        </div>
+
+        <button
+            class="btn-add"
+            (click)="abrirModal()">
+
+            + Nueva Educación
+
+        </button>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Institución</th>
+
+                    <th>Título</th>
+
+                    <th>Descripción</th>
+
+                    <th>Fecha inicio</th>
+
+                    <th>Fecha finalización</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @for (
+                    educacion of educaciones;
+                    track educacion.id
+                ) {
+
+                    <tr>
+
+                        <td>
+                            {{ educacion.institucion }}
+                        </td>
+
+                        <td>
+                            {{ educacion.titulo }}
+                        </td>
+
+                        <td>
+                            {{ educacion.descripcion }}
+                        </td>
+
+                        <td>
+                            {{ educacion.fecha_inicio }}
+                        </td>
+
+                        <td>
+                            {{ educacion.fecha_finalizacion || 'Actualidad' }}
+                        </td>
+
+                        <td class="acciones">
+
+                            <button class="btn-edit">
+
+                                ✏️ Editar
+
+                            </button>
+
+                            <button
+                                class="btn-delete"
+                                (click)="eliminarEducacion(educacion.id)">
+
+                                🗑️ Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+
+        @if (modal) {
+
+            <app-crear-educacion
+                (cerrar)="cerrarModal()">
+
+            </app-crear-educacion>
+
+        }
+
+    </div>
+
+</div>
+
+

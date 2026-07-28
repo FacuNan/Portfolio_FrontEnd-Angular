@@ -1,1 +1,136 @@
-<p>crear-experiencia works!</p>
+```html
+<div class="modal-overlay">
+
+    <div class="modal-container">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>💼 Nueva Experiencia</h2>
+                <p>Agrega una experiencia laboral a tu portfolio</p>
+            </div>
+
+            <button
+                type="button"
+                class="btn-close"
+                (click)="cancelar()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <form
+            [formGroup]="formulario"
+            (ngSubmit)="save()">
+
+
+            <div class="form-group">
+
+                <label for="empresa">
+                    Empresa
+                </label>
+
+                <input
+                    id="empresa"
+                    type="text"
+                    formControlName="empresa"
+                    placeholder="Nombre de la empresa">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="puesto">
+                    Puesto
+                </label>
+
+                <input
+                    id="puesto"
+                    type="text"
+                    formControlName="puesto"
+                    placeholder="Ej: Desarrollador Backend">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="descripcion">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcion"
+                    formControlName="descripcion"
+                    rows="5"
+                    placeholder="Describe tu experiencia y responsabilidades">
+                </textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="fecha_inicio">
+                        Fecha de inicio
+                    </label>
+
+                    <input
+                        id="fecha_inicio"
+                        type="date"
+                        formControlName="fecha_inicio">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="fecha_finalizacion">
+                        Fecha de finalización
+                    </label>
+
+                    <input
+                        id="fecha_finalizacion"
+                        type="date"
+                        formControlName="fecha_finalizacion">
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    (click)="cancelar()">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn-save">
+
+                    💾 Guardar experiencia
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+```
+

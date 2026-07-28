@@ -3,14 +3,10 @@ import { Logincomponent } from './logincomponent/logincomponent';
 import { PortfolioComponent } from './portfolio-component/portfolio-component';
 import { Dashboard } from './dashboard/dashboard/dashboard';
 import { AboutComponent } from './about/about';
-import { EducacionComponent } from './educacion/educacion';
-import { ExperienciaComponent } from './experiencia/experiencia';
-import { ProyectosComponent } from './proyectos/proyectos';
 import { Proyectos } from './dashboard/proyectos/proyectos';
-import { Educacion } from './dashboard/educacion/educacion';
-import { Experiencia } from './dashboard/experiencia/experiencia';
 import { About } from './dashboard/about/about';
-
+import { EducacionDashboard } from './dashboard/educacion/educacion';
+import { ExperienciaDashboard } from './dashboard/experiencia/experiencia';
 
 export const routes: Routes = [
   {
@@ -33,10 +29,10 @@ export const routes: Routes = [
         path: 'about', component: About
       },
       {
-        path: 'educacion', component: Educacion
+        path: 'educacion', component: EducacionDashboard
       },
       {
-        path: 'experiencia', component: Experiencia
+        path: 'experiencia', component: ExperienciaDashboard
       },
       {
         path: 'proyectos', component: Proyectos

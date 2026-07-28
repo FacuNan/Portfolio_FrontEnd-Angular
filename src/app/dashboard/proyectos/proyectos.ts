@@ -57,6 +57,11 @@ export class Proyectos implements OnInit {
   }
 
 
+  editarProyectos(){
+    
+  }
+
+
   
 
   abrirModal(): void {

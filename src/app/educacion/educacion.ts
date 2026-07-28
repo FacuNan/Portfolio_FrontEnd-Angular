@@ -29,14 +29,15 @@ export class EducacionComponent implements OnInit {
 
   eliminarEducacion(id: number): void{
 
-    if(!confirm){
+    if(!confirm('¿Seguro que queres eliminar la educación?')){
       return;
     }
 
     this.educacionService.deleteEducacion(id).subscribe({
       next:() =>{
-        console.log('Educacion eliminada')
         this.cargarEducacion();
+        console.log('Educacion eliminada')
+        
       }
     })
   }

@@ -23,7 +23,7 @@ export class CrearExperiencia {
     })
   }
 
-  crear(){
+  save(){
     this.experienciaService.createExperiencia(this.formulario.value).subscribe({
       next: (data)=>{
         console.log('Experiencia creada', data);
