@@ -11,47 +11,43 @@
 
       @for (proyecto of proyectos; track proyecto.id) {
 
-        <article class="project-card">
+      <article class="project-card">
 
-          <div class="project-header">
+        <div class="project-header">
 
-            <span class="project-type">
-              Backend
-            </span>
+          <span class="project-type">
+            Backend
+          </span>
 
-            <div class="project-links">
+          <div class="project-links">
 
-              <a
-                [href]="proyecto.github"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ver repositorio del proyecto"
-              >
-                GitHub
-              </a>
-
-            </div>
+            <a [href]="proyecto.git_hub" target="_blank" rel="noopener noreferrer"
+              aria-label="Ver repositorio del proyecto">
+              GitHub
+            </a>
 
           </div>
 
-          <h3>
-            {{ proyecto.nombre }}
-          </h3>
+        </div>
 
-          <p class="project-description">
-            {{ proyecto.descripcion }}
-          </p>
+        <h3>
+          {{ proyecto.nombre }}
+        </h3>
 
-          <div class="project-technologies">
+        <p class="project-description">
+          {{ proyecto.descripcion }}
+        </p>
 
-            <span>Python</span>
-            <span>Django</span>
-            <span>DRF</span>
-            <span>PostgreSQL</span>
+        <div class="project-technologies">
 
-          </div>
+          <span>Python</span>
+          <span>Django</span>
+          <span>DRF</span>
+          <span>PostgreSQL</span>
 
-        </article>
+        </div>
+
+      </article>
 
       }
 

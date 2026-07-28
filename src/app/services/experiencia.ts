@@ -21,5 +21,22 @@ export class ExperienciaService implements OnInit {
 
     }
 
+    getExperenciaId(id: number): Observable<Experiencia>{
+        return this.http.get<Experiencia>(`${this.apiUrl}${id}/`)  
+     }
+
+
+    createExperiencia(experiencia: Experiencia): Observable<Experiencia>{
+        return this.http.post<Experiencia>(this.apiUrl, experiencia);
+    }
+
+    updateExperiencia(id: number, experiencia: Experiencia): Observable<Experiencia>{
+        return this.http.put<Experiencia>(`${this.apiUrl}${id}/`, experiencia)
+    }
+
+    deleteExperiencia(id:number): Observable<Experiencia>{
+        return this.http.delete<Experiencia>(`${this.apiUrl}${id}`)
+    }
+
     
 }

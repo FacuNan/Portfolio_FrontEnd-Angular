@@ -1,0 +1,148 @@
+<div class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>Nuevo Proyecto</h2>
+
+            <button class="btn-close" (click)="cancelar()">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form [formGroup]="formulario" (ngSubmit)="save()">
+
+            <div class="form-group">
+
+                <label>Nombre</label>
+
+                <input
+                    type="text"
+                    formControlName="nombre"
+                    placeholder="Nombre del proyecto">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Descripción</label>
+
+                <textarea
+                    rows="4"
+                    formControlName="descripcion"
+                    placeholder="Describe el proyecto"></textarea>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>GitHub</label>
+
+                    <input
+                        type="text"
+                        formControlName="github_url">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Demo</label>
+
+                    <input
+                        type="text"
+                        formControlName="demo_url">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Imagen</label>
+
+                <input
+                    type="file">
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Fecha inicio</label>
+
+                    <input
+                        type="date"
+                        formControlName="fecha_inicio">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Fecha finalización</label>
+
+                    <input
+                        type="date"
+                        formControlName="fecha_finalizacion">
+
+                </div>
+
+            </div>
+
+
+            <div class="checks">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        formControlName="publicado">
+
+                    Publicado
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        formControlName="destacado">
+
+                    Destacado
+                </label>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    type="button"
+                    class="cancel"
+                    (click)="cancelar()">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save">
+
+                    Guardar Proyecto
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

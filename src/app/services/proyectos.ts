@@ -17,4 +17,21 @@ export class ProyectosService {
         return this.http.get<Proyecto[]>(this.apiUrl);
     }
 
+    createProyectos(proyecto: Proyecto): Observable<Proyecto>{
+        return this.http.post<Proyecto>(this.apiUrl, proyecto)
+    }
+
+    upDateProyect(id: number, proyecto: Proyecto): Observable<Proyecto>{
+        return this.http.put<Proyecto>(`${this.apiUrl}${id}/`, proyecto)
+    }
+
+    deleteProyect(id: number): Observable<Proyecto>{
+        return this.http.delete<Proyecto>(`${this.apiUrl}${id}/`)
+    }
+
+    getProyectId(id:number):Observable<Proyecto>{
+        return this.http.get<Proyecto>(`${this.apiUrl}${id}/`)
+
+    }
+
 }

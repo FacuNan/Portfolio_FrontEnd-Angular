@@ -1,9 +1,50 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { ProyectosService } from '../../services/proyectos';
+import { Proyecto } from '../../models/proyectos.model';
+import { CrearProyectos } from "../../formularios/proyectos/crear-proyectos/crear-proyectos";
 
 @Component({
   selector: 'app-proyectos',
-  imports: [],
+  imports: [CrearProyectos],
   templateUrl: './proyectos.html',
   styleUrl: './proyectos.css',
 })
-export class Proyectos {}
+export class Proyectos implements OnInit {
+
+  proyectos: Proyecto[] = [];
+  modal = false;
+
+  constructor(
+    private proyectosService: ProyectosService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.cargarProyectos();
+  }
+
+  cargarProyectos(): void {
+    this.proyectosService.getProyectosService().subscribe({
+      next: (data) => {
+    
+        this.proyectos = data;
+
+        // Actualizamos la vista cuando ya llegaron los datos
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error al cargar proyectos:', error);
+      }
+    });
+  }
+
+  abrirModal(): void {
+    this.modal = true;
+  }
+
+  cerrarModal(): void {
+    this.modal = false;
+    this.cargarProyectos();
+  }
+}
+

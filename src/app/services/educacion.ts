@@ -15,4 +15,20 @@ export class EducacionService{
         return this.http.get<Educacion[]>(this.apiUrl)
 
     }
+
+    getEducacionId(id:number):Observable<Educacion>{
+        return this.http.get<Educacion>(`${this.apiUrl}${id}/`)
+    }
+
+    createEducacion(educacion: Educacion):Observable<Educacion>{
+        return this.http.post<Educacion>(this.apiUrl, educacion)
+    }
+
+    updateEducacion(id: number, educacion: Educacion): Observable<Educacion>{
+        return this.http.put<Educacion>(`${this.apiUrl}${id}/`, educacion)
+    }
+
+    deleteEducacion(id: number): Observable<Educacion>{
+        return this.http.delete<Educacion>(`${this.apiUrl}${id}`)
+    }
 }

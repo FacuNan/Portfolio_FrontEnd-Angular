@@ -31,11 +31,12 @@ export class Logincomponent {
       next: (response: LoginResponse)=>{
         this.authService.saveToken(response);
         console.log('Login exitoso');
+        this.router.navigate(['/dashboard'])
       },
       error: (error) =>{
         console.error('Error en el login', error)
       }
-    })
+    });
   }
 
 
@@ -44,6 +45,8 @@ export class Logincomponent {
     this.router.navigate(['/'])
 
   }
+
+  
 
 
 

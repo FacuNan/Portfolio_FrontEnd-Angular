@@ -1,1 +1,81 @@
-<p>proyectos works!</p>
+<div class="admin-container">
+
+    <div class="header">
+
+        <div>
+            <h2>🚀 Proyectos</h2>
+            <p>Gestiona los proyectos de tu portfolio</p>
+        </div>
+
+        <button class="btn-add" (click)="abrirModal()">
+            + Nuevo Proyecto
+        </button>
+
+    </div>
+
+
+    <div class="table-container">
+        <p style="color: red; font-size: 30px;">
+            PROYECTOS: {{ proyectos.length }}
+        </p>
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Tecnologías</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                @for (proyecto of proyectos; track proyecto.id) {
+
+                <tr>
+
+                    <td>
+                        {{ proyecto.nombre }}
+                    </td>
+
+                    <td>
+                        {{ proyecto.descripcion }}
+                    </td>
+
+                    <td>
+                        {{ proyecto.creado }}
+                    </td>
+
+
+                    <td class="acciones">
+
+                        <button class="btn-edit">
+                            ✏️ Editar
+                        </button>
+
+                        <button class="btn-delete">
+                            🗑️ Eliminar
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+        @if(modal){
+        <app-crear-proyectos (cerrar)="cerrarModal()">
+        </app-crear-proyectos>
+
+        }
+
+    </div>
+
+
+</div>
