@@ -15,9 +15,6 @@
 
 
     <div class="table-container">
-        <p style="color: red; font-size: 30px;">
-            PROYECTOS: {{ proyectos.length }}
-        </p>
         <table>
 
             <thead>
@@ -55,7 +52,7 @@
                             ✏️ Editar
                         </button>
 
-                        <button class="btn-delete">
+                        <button class="btn-delete" (click)="eliminarProyecto(proyecto.id)">
                             🗑️ Eliminar
                         </button>
 

@@ -38,6 +38,24 @@ export class Proyectos implements OnInit {
     });
   }
 
+  eliminarProyecto(id: number){
+    if(!confirm('¿Seguro que quieres eliminar el proyecto?') ){
+      return;
+    }
+
+    this.proyectosService.deleteProyect(id).subscribe({
+      next:() =>{
+        this.cargarProyectos()
+        console.log('Proyecto eliminado')
+      
+      },
+      error:(error)=>{
+        console.error('Error al eliminar el proyecto', error);
+
+      }
+    })
+  }
+
   abrirModal(): void {
     this.modal = true;
   }
